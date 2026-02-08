@@ -554,12 +554,39 @@ window.resetGame = resetGame;
 // SISTEMA DE MISTÉRIO DVD
 // ============================================
 
+const questions = [
+    // Perguntas de matemática
+    { q: "Quanto é 8 × 7?", a: "56", options: ["56", "54", "63", "49"] },
+    { q: "Quanto é 12 + 15?", a: "27", options: ["27", "25", "30", "28"] },
+    { q: "Quanto é 9 × 6?", a: "54", options: ["54", "48", "56", "63"] },
+    { q: "Quanto é 100 - 37?", a: "63", options: ["63", "73", "67", "57"] },
+    { q: "Quanto é 15 × 4?", a: "60", options: ["60", "55", "65", "50"] },
+    { q: "Quanto é 144 ÷ 12?", a: "12", options: ["12", "14", "10", "16"] },
+    { q: "Quanto é 7 × 8?", a: "56", options: ["56", "54", "48", "64"] },
+    { q: "Quanto é 25 + 38?", a: "63", options: ["63", "73", "53", "68"] },
+    
+    // Perguntas de história
+    { q: "Em que ano o Brasil foi descoberto?", a: "1500", options: ["1500", "1492", "1600", "1450"] },
+    { q: "Quem descobriu o Brasil?", a: "Pedro Álvares Cabral", options: ["Pedro Álvares Cabral", "Cristóvão Colombo", "Vasco da Gama", "Fernand de Magalhães"] },
+    { q: "Qual foi a primeira capital do Brasil?", a: "Salvador", options: ["Salvador", "Rio de Janeiro", "São Paulo", "Brasília"] },
+    { q: "Em que ano o Brasil se tornou independente?", a: "1822", options: ["1822", "1889", "1500", "1808"] },
+    { q: "Quem proclamou a independência do Brasil?", a: "Dom Pedro I", options: ["Dom Pedro I", "Dom Pedro II", "Tiradentes", "Getúlio Vargas"] },
+    { q: "Em que ano acabou a escravidão no Brasil?", a: "1888", options: ["1888", "1822", "1889", "1850"] },
+    { q: "Quem foi o primeiro presidente do Brasil?", a: "Deodoro da Fonseca", options: ["Deodoro da Fonseca", "Floriano Peixoto", "Getúlio Vargas", "Juscelino Kubitschek"] },
+    { q: "Em que ano foi inaugurada Brasília?", a: "1960", options: ["1960", "1950", "1970", "1945"] },
+    { q: "Quem pintou a Mona Lisa?", a: "Leonardo da Vinci", options: ["Leonardo da Vinci", "Michelangelo", "Rafael", "Donatello"] },
+    { q: "Em que ano começou a Segunda Guerra Mundial?", a: "1939", options: ["1939", "1914", "1945", "1941"] },
+    { q: "Qual país construiu a Grande Muralha?", a: "China", options: ["China", "Japão", "Coréia", "Índia"] },
+    { q: "Quem foi o primeiro homem a pisar na Lua?", a: "Neil Armstrong", options: ["Neil Armstrong", "Buzz Aldrin", "Yuri Gagarin", "Alan Shepard"] }
+];
+
 let mysteryDvd = null;
 let mysteryX = 0;
 let mysteryY = 0;
 let mysterySpeedX = 2;
 let mysterySpeedY = 2;
 let mysteryAnimationFrame = null;
+let currentQuestion = null;
 
 function startMysteryTimer() {
     setInterval(() => {
@@ -616,14 +643,33 @@ function clickMystery() {
     cancelAnimationFrame(mysteryAnimationFrame);
     mysteryDvd.style.display = 'none';
     
-    // Mostra o modal
+    // Seleciona uma pergunta aleatória
+    currentQuestion = questions[Math.floor(Math.random() * questions.length)];
+    
+    // Embaralha as opções
+    const shuffledOptions = [...currentQuestion.options].sort(() => Math.random() - 0.5);
+    
+    // Mostra o modal com a pergunta
+    document.getElementById('mysteryQuestion').textContent = currentQuestion.q;
+    
+    const buttonsContainer = document.getElementById('mysteryButtons');
+    buttonsContainer.innerHTML = '';
+    
+    shuffledOptions.forEach(option => {
+        const btn = document.createElement('button');
+        btn.className = 'mystery-btn';
+        btn.textContent = option;
+        btn.onclick = () => answerMystery(option);
+        buttonsContainer.appendChild(btn);
+    });
+    
     document.getElementById('mysteryModal').style.display = 'flex';
 }
 
 function answerMystery(answer) {
     document.getElementById('mysteryModal').style.display = 'none';
     
-    if (answer) {
+    if (answer === currentQuestion.a) {
         // Dobra o dinheiro (adiciona o valor atual)
         gameState.potatoes *= 2;
         updateUI();

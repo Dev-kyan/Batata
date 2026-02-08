@@ -602,12 +602,12 @@ function showMystery() {
     mysteryDvd.style.display = 'block';
     
     // Posição inicial aleatória
-    mysteryX = Math.random() * (window.innerWidth - 200);
-    mysteryY = Math.random() * (window.innerHeight - 200);
+    mysteryX = Math.random() * (window.innerWidth - 150);
+    mysteryY = Math.random() * (window.innerHeight - 150);
     
-    // Velocidade reduzida
-    mysterySpeedX = (Math.random() > 0.5 ? 1 : -1) * (0.5 + Math.random() * 0.5);
-    mysterySpeedY = (Math.random() > 0.5 ? 1 : -1) * (0.5 + Math.random() * 0.5);
+    // Velocidade
+    mysterySpeedX = (Math.random() > 0.5 ? 1 : -1) * (1 + Math.random());
+    mysterySpeedY = (Math.random() > 0.5 ? 1 : -1) * (1 + Math.random());
     
     animateMystery();
 }
@@ -618,8 +618,8 @@ function animateMystery() {
     mysteryX += mysterySpeedX;
     mysteryY += mysterySpeedY;
     
-    const maxX = window.innerWidth - 200;
-    const maxY = window.innerHeight - 200;
+    const maxX = window.innerWidth - 150;
+    const maxY = window.innerHeight - 150;
     
     // Bate nas bordas
     if (mysteryX <= 0 || mysteryX >= maxX) {

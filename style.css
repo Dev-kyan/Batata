@@ -1,0 +1,850 @@
+/* ============================================
+   BATATA CLICKER - CSS ULTRA MODERNO
+   ============================================ */
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body e Background */
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+    color: #FFD700;
+    overflow-x: hidden;
+    position: relative;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Partículas de fundo */
+.background-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-image: 
+        radial-gradient(circle, rgba(255, 215, 0, 0.15) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255, 215, 0, 0.08) 1px, transparent 1px);
+    background-size: 50px 50px, 80px 80px;
+    background-position: 0 0, 40px 40px;
+    animation: particleFloat 20s linear infinite;
+    z-index: 0;
+}
+
+@keyframes particleFloat {
+    from { background-position: 0 0, 40px 40px; }
+    to { background-position: 50px 50px, 90px 90px; }
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ==================== CABEÇALHO ==================== */
+header {
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 
+        0 20px 60px rgba(255, 215, 0, 0.4),
+        inset 0 1px 0 rgba(255, 215, 0, 0.3),
+        0 0 100px rgba(255, 215, 0, 0.2);
+    margin-bottom: 30px;
+    text-align: center;
+    border: 4px solid #FFD700;
+    transform: translateY(0);
+    animation: fadeInDown 0.6s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+header h1 {
+    font-size: 3.5rem;
+    margin-bottom: 25px;
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+    animation: titlePulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+}
+
+@keyframes titlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 30px;
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    border-radius: 20px;
+    border: 4px solid #000;
+    box-shadow: 
+        0 10px 30px rgba(255, 215, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 0 40px rgba(255, 215, 0, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-item::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: rotate(45deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.stat-item:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 
+        0 15px 40px rgba(255, 215, 0, 0.7),
+        0 0 60px rgba(255, 215, 0, 0.5);
+}
+
+.stat-label {
+    font-size: 1rem;
+    color: #000;
+    margin-bottom: 8px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.3);
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #000;
+    text-shadow: 0 4px 10px rgba(255, 255, 255, 0.3);
+    letter-spacing: -1px;
+}
+
+/* ==================== ÁREA PRINCIPAL ==================== */
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+}
+
+/* ==================== BATATA CLICÁVEL ==================== */
+.potato-section {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px;
+    width: 100%;
+    max-width: 600px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+    border-radius: 35px;
+    box-shadow: 
+        0 25px 70px rgba(255, 215, 0, 0.4),
+        inset 0 1px 0 rgba(255, 215, 0, 0.2),
+        0 0 100px rgba(255, 215, 0, 0.3);
+    padding: 60px;
+    border: 5px solid #FFD700;
+    overflow: hidden;
+    animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.glow-effect {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+    pointer-events: none;
+    filter: blur(40px);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.4);
+        opacity: 0.9;
+    }
+}
+
+.potato-button {
+    font-size: 12rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(0 20px 50px rgba(255, 215, 0, 0.8));
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    z-index: 2;
+    animation: floatAnimation 4s ease-in-out infinite;
+}
+
+@keyframes floatAnimation {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+        filter: drop-shadow(0 20px 50px rgba(255, 215, 0, 0.8));
+    }
+    50% {
+        transform: translateY(-30px) rotate(2deg);
+        filter: drop-shadow(0 30px 70px rgba(255, 215, 0, 1));
+    }
+}
+
+.potato-button:hover {
+    transform: scale(1.15) translateY(-20px) rotate(5deg);
+    filter: drop-shadow(0 30px 80px rgba(255, 215, 0, 1)) drop-shadow(0 0 60px rgba(255, 215, 0, 0.8));
+    animation: none;
+}
+
+.potato-button:active {
+    transform: scale(0.95) translateY(5px);
+}
+
+.potato-button.clicked {
+    animation: megaBounce 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes megaBounce {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    25% {
+        transform: scale(1.3) rotate(-15deg);
+        filter: drop-shadow(0 30px 80px rgba(255, 215, 0, 1));
+    }
+    50% {
+        transform: scale(1.25) rotate(15deg);
+    }
+    75% {
+        transform: scale(1.3) rotate(-10deg);
+    }
+}
+
+/* Efeito de clique */
+.click-effect {
+    position: absolute;
+    pointer-events: none;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    filter: drop-shadow(0 0 30px rgba(255, 215, 0, 1)) drop-shadow(0 4px 10px rgba(255, 215, 0, 0.8));
+    z-index: 3;
+}
+
+.click-effect.show {
+    animation: floatUpBig 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes floatUpBig {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-150px) scale(1.8);
+    }
+}
+
+/* ==================== LOJA DE UPGRADES ==================== */
+.shop-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    border: 4px solid #000;
+    border-radius: 50%;
+    font-size: 3rem;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.6);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shop-toggle:hover {
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 15px 40px rgba(255, 215, 0, 0.8);
+}
+
+.shop {
+    position: fixed;
+    right: -500px;
+    top: 0;
+    width: 480px;
+    height: 100vh;
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+    border-left: 5px solid #FFD700;
+    padding: 35px;
+    box-shadow: -10px 0 50px rgba(255, 215, 0, 0.4);
+    overflow-y: auto;
+    transition: right 0.4s ease;
+    z-index: 999;
+}
+
+.shop.open {
+    right: 0;
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.shop h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+}
+
+.shop::-webkit-scrollbar {
+    width: 12px;
+}
+
+.shop::-webkit-scrollbar-track {
+    background: #000;
+    border-radius: 10px;
+}
+
+.shop::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    border-radius: 10px;
+    border: 2px solid #000;
+}
+
+.shop::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #FFA500 0%, #FFD700 100%);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+/* Cards de upgrade */
+.upgrade-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    border: 3px solid #000;
+    border-radius: 20px;
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 
+        0 10px 35px rgba(255, 215, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 0 40px rgba(255, 215, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.upgrade-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    transform: rotate(45deg);
+    transition: all 0.6s;
+}
+
+.upgrade-card:hover::before {
+    left: 100%;
+}
+
+.upgrade-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 
+        0 20px 50px rgba(255, 215, 0, 0.6),
+        0 0 60px rgba(255, 215, 0, 0.5);
+    border-color: #FFD700;
+}
+
+.upgrade-card.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(0.8);
+}
+
+.upgrade-card.disabled:hover {
+    transform: none;
+    box-shadow: 
+        0 10px 35px rgba(255, 215, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 0 40px rgba(255, 215, 0, 0.2);
+}
+
+.upgrade-icon {
+    font-size: 3.5rem;
+    line-height: 1;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+    transition: all 0.4s ease;
+}
+
+.upgrade-card:hover .upgrade-icon {
+    transform: scale(1.2) rotate(10deg);
+    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.3));
+}
+
+.upgrade-info {
+    flex: 1;
+}
+
+.upgrade-info h3 {
+    font-size: 1.3rem;
+    color: #000;
+    margin-bottom: 8px;
+    font-weight: 900;
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.upgrade-description {
+    font-size: 0.95rem;
+    color: #000;
+    margin-bottom: 8px;
+    font-weight: 700;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.2);
+}
+
+.upgrade-stats {
+    font-size: 0.9rem;
+    color: #000;
+    font-weight: 800;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 4px 10px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+.upgrade-buy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.buy-button {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    color: #FFD700;
+    border: 3px solid #FFD700;
+    border-radius: 15px;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    box-shadow: 
+        0 8px 25px rgba(255, 215, 0, 0.5),
+        inset 0 1px 0 rgba(255, 215, 0, 0.3),
+        0 0 30px rgba(255, 215, 0, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.buy-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 215, 0, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.buy-button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.buy-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    color: #000;
+    transform: scale(1.12) translateY(-3px);
+    box-shadow: 
+        0 15px 40px rgba(255, 215, 0, 0.7),
+        0 0 60px rgba(255, 215, 0, 0.6);
+    border-color: #000;
+}
+
+.buy-button:active:not(:disabled) {
+    transform: scale(1.05) translateY(0);
+}
+
+.buy-button:disabled {
+    background: linear-gradient(135deg, #333 0%, #1a1a1a 100%);
+    color: #666;
+    border-color: #333;
+    cursor: not-allowed;
+    opacity: 0.5;
+    box-shadow: none;
+}
+
+/* ==================== RODAPÉ ==================== */
+footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 25px;
+    color: #FFD700;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+    border-radius: 25px;
+    border: 4px solid #FFD700;
+    font-weight: 700;
+    box-shadow: 
+        0 10px 30px rgba(255, 215, 0, 0.3),
+        0 0 60px rgba(255, 215, 0, 0.2);
+    animation: fadeIn 0.6s ease-out 0.6s both;
+}
+
+.reset-button {
+    background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+    color: #fff;
+    border: 3px solid #000;
+    border-radius: 15px;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(255, 0, 0, 0.5);
+}
+
+.reset-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 35px rgba(255, 0, 0, 0.7);
+    background: linear-gradient(135deg, #ff3333 0%, #ff0000 100%);
+}
+
+.reset-button:active {
+    transform: translateY(0) scale(1);
+}
+
+.credits {
+    margin-top: 15px;
+    font-size: 1rem;
+    opacity: 0.8;
+    font-weight: 600;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Scrollbar customizada */
+.shop::-webkit-scrollbar {
+    width: 12px;
+}
+
+.shop::-webkit-scrollbar-track {
+    background: #000;
+    border-radius: 10px;
+}
+
+.shop::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    border-radius: 10px;
+    border: 2px solid #000;
+}
+
+.shop::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #FFA500 0%, #FFD700 100%);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+@media (max-width: 1024px) {
+    .shop {
+        width: 100%;
+        right: -100%;
+    }
+    
+    .shop.open {
+        right: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+    }
+
+    .stats {
+        gap: 15px;
+    }
+
+    .stat-item {
+        padding: 15px 20px;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+    }
+
+    .potato-button {
+        font-size: 10rem;
+    }
+
+    .potato-section {
+        min-height: 400px;
+        padding: 40px;
+    }
+    
+    .shop-toggle {
+        width: 70px;
+        height: 70px;
+        font-size: 2.5rem;
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .stat-item {
+        padding: 12px 18px;
+    }
+
+    .stat-label {
+        font-size: 0.85rem;
+    }
+
+    .stat-value {
+        font-size: 1.8rem;
+    }
+
+    .potato-button {
+        font-size: 8rem;
+    }
+
+    .potato-section {
+        min-height: 350px;
+        padding: 30px;
+    }
+
+    .shop h2 {
+        font-size: 1.8rem;
+    }
+
+    .upgrade-icon {
+        font-size: 3rem;
+    }
+
+    .upgrade-info h3 {
+        font-size: 1.1rem;
+    }
+    
+    .shop-toggle {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+}
+
+
+/* ==================== MISTÉRIO DVD ==================== */
+.mystery-dvd {
+    position: fixed;
+    width: 200px;
+    height: 200px;
+    display: none;
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.2s;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.8);
+}
+
+.mystery-dvd:hover {
+    transform: scale(1.1);
+}
+
+.mystery-dvd img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+}
+
+/* ==================== MODAL DO MISTÉRIO ==================== */
+.mystery-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.mystery-modal-content {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    border: 5px solid #000;
+    border-radius: 30px;
+    padding: 50px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(255, 215, 0, 0.8);
+    animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.mystery-modal-content h2 {
+    font-size: 3rem;
+    color: #000;
+    margin-bottom: 40px;
+    font-weight: 900;
+    text-shadow: 0 4px 10px rgba(255, 255, 255, 0.3);
+}
+
+.mystery-buttons {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+.mystery-btn {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    color: #FFD700;
+    border: 4px solid #FFD700;
+    border-radius: 20px;
+    padding: 20px 50px;
+    font-size: 2rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.mystery-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 215, 0, 0.6);
+}
+
+.mystery-yes:hover {
+    background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%);
+    color: #000;
+    border-color: #000;
+}
+
+.mystery-no:hover {
+    background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+    color: #000;
+    border-color: #000;
+}
